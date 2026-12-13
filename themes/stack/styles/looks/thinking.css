@@ -55,12 +55,23 @@
   & th { background: var(--bg); color: var(--fg); font-weight: 700; text-align: left; }
   & figcaption, & .caption { font-family: var(--font-sans); font-size: 14px; color: var(--muted); text-align: center; }
 
-  /* cover = post heading: centred serif title, byline in sans below */
+  /* cover = post heading: left serif title, byline in sans below; pixel
+     discs over a warped grid on the right (art spans x ≥ 650 of 980) */
   & .slidev-layout.cover {
+    position: relative;
+    isolation: isolate;
     justify-content: safe center;
-    align-items: center;
-    text-align: center;
-    & h1 { font-size: var(--hero); line-height: 1.25; max-width: 22ch; margin-bottom: 0.7em; }
+    align-items: flex-start;
+    text-align: left;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url('./thinking-cover.svg') center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    & h1 { font-size: var(--hero); line-height: 1.25; max-width: 14em; text-wrap: balance; margin-bottom: 0.7em; }
     & p { font-family: var(--font-sans); font-size: 16px; letter-spacing: 0.015em; color: var(--muted); }
   }
   & .slidev-layout.section h1 { font-style: italic; font-weight: 400; }
