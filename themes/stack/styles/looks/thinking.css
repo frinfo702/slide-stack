@@ -1,0 +1,88 @@
+/* thinking — after Thinking Machines Lab's research blog: Iowan serif for Latin with Hiragino Sans for Japanese, a sans for metadata,
+   hairline-boxed white tables, grey-backed inline code, yellow mark. */
+:where(.slidev-page:has(> .look[data-look="thinking"])) {
+  --bg: #fff;
+  --fg: #282828;
+  --fg2: #504945;
+  --muted: #676767;
+  --accent: #0155bf;
+  --line: #e3e3e0;
+  --surface: #f3f3f2;
+  --radius: 4px;
+  --font-body: 'Iowan Old Style', 'Iowan Old Style BT', 'Newsreader', 'Hiragino Sans', 'Noto Sans JP', Georgia, sans-serif;
+  --font-display: var(--font-body);
+  --font-sans: 'Inter', 'Hiragino Sans', 'Noto Sans JP', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --display-weight: 600;
+  --display-tracking: 0;
+  --display-leading: 1.3;
+  --h1: 38px;
+  --h2: 26px;
+  --h3: 23px;
+  --hero: 48px;
+  --body: 20px;
+  --pad-x: 96px;
+  --pad-y: 64px;
+  --shiki-token-keyword: #0155bf;
+  --shiki-token-string: #427b58;
+  --shiki-token-constant: #ad2111;
+
+  & .slidev-layout { line-height: 1.6; font-variant-numeric: proportional-nums lining-nums; }
+  & h1 { margin-bottom: 0.45em; }
+  /* the line under a title reads like a post's byline: small grey sans */
+  & h1 + p { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--muted); margin-bottom: 1.6em; }
+  & h3 { font-style: italic; font-weight: 400; }
+  & strong { font-weight: 700; }
+  & ul { list-style: square; }
+  & li::marker { color: var(--fg); }
+  & a {
+    color: var(--muted);
+    text-decoration-color: color-mix(in srgb, var(--muted) 30%, transparent);
+    text-underline-offset: 2px;
+  }
+  & mark { background: color-mix(in srgb, #ffce52 28%, transparent); padding: 0; }
+  & .slidev-layout :not(pre) > code { color: var(--fg); background: var(--slidev-code-background); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.82em; }
+
+  & blockquote {
+    border-left: 2px solid color-mix(in srgb, var(--muted) 35%, transparent);
+    padding-left: 1.25em;
+    color: var(--fg2);
+  }
+  & .slidev-layout.quote blockquote { font-family: var(--font-body); font-style: italic; }
+
+  & table { font-size: 0.8em; border-collapse: collapse; line-height: 1.35; }
+  & :is(th, td) { border: 1px solid var(--muted); padding: 0.4em 0.75em; vertical-align: top; }
+  & th { background: var(--bg); color: var(--fg); font-weight: 700; text-align: left; }
+  & figcaption, & .caption { font-family: var(--font-sans); font-size: 14px; color: var(--muted); text-align: center; }
+
+  /* cover = post heading: left serif title, byline in sans below; pixel
+     discs over a warped grid on the right (art spans x ≥ 650 of 980) */
+  & .slidev-layout.cover {
+    position: relative;
+    isolation: isolate;
+    justify-content: safe center;
+    align-items: flex-start;
+    text-align: left;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url('./thinking-cover.svg') center / 100% 100% no-repeat;
+      pointer-events: none;
+    }
+    & h1 { font-size: var(--hero); line-height: 1.25; max-width: 14em; text-wrap: balance; margin-bottom: 0.7em; }
+    & p { font-family: var(--font-sans); font-size: 16px; letter-spacing: 0.015em; color: var(--muted); }
+  }
+  & .slidev-layout.section h1 { font-style: italic; font-weight: 400; }
+  & .slidev-layout.fact h1 { font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.03em; }
+
+  & .look .page-number {
+    right: 40px;
+    bottom: 30px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  &:has(.slidev-layout.cover) .look .page-number { display: none; }
+}
