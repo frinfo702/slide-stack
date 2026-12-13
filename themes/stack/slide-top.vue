@@ -24,6 +24,7 @@ const label = computed(() => {
     case 'grid':
     case 'dotmatrix':
       return pad(n)
+    case 'thinking':
     case 'nightshift':
     case 'plain':
       return `${n} / ${t}`

@@ -8,14 +8,14 @@ look: plain
 
 # Slide Stack
 
-12 looks for Slidev. Set one deck-wide with `themeConfig.look`, or per slide with `look:`.
+13 looks for Slidev. Set one deck-wide with `themeConfig.look`, or per slide with `look:`.
 
 | looks | |
 |---|---|
 | `orbital` · `ledger` · `nightshift` · `grid` | <Link to="2">→ 2</Link> |
 | `cloudflare` · `clay` · `tactical` | <Link to="18">→ 18</Link> |
 | `dotmatrix` · `mono` · `mercury` | <Link to="31">→ 31</Link> |
-| `manuscript` · `plain` | <Link to="43">→ 43</Link> |
+| `manuscript` · `thinking` · `plain` | <Link to="43">→ 43</Link> |
 
 ---
 look: orbital
@@ -529,6 +529,50 @@ layout: quote
 > We are excited about the future of attention-based models.
 
 Vaswani et al., 2017, §7
+
+---
+look: thinking
+layout: cover
+---
+
+# Notes on connectionism
+
+Research update, 2026
+
+---
+look: thinking
+---
+
+# 本文の行長と表
+
+欧文は Iowan Old Style、和文はヒラギノ角ゴで組む。強調は <mark>黄色のマーカー</mark>、`code` は薄いグレーの背景で示す。
+
+| 要素 | 値 |
+|---|---|
+| 本文 | Iowan Old Style + ヒラギノ角ゴ |
+| 行長 | 660px |
+| 罫線 | 全周に引く |
+
+- 箇条書きは四角のマーカー
+- リンクはグレーに薄い下線
+
+---
+look: thinking
+layout: fact
+---
+
+# <CountUp :to="660" />px
+
+Column width of the reading page
+
+---
+look: thinking
+layout: quote
+---
+
+> Our mission is to build AI that extends human will and judgment.
+
+Thinking Machines Lab
 
 ---
 look: plain
